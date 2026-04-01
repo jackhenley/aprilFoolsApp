@@ -1,0 +1,118 @@
+.store-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 40px;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.store-header {
+  text-align: center;
+}
+
+.store-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.store-header p {
+  font-size: 13px;
+  color: #888;
+}
+
+.store-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.store-card {
+  border: 1.5px solid #eee;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.store-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.store-icon {
+  font-size: 32px;
+}
+
+.store-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #4159df;
+  background: rgba(6, 22, 236, 0.08);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.store-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.store-item-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.3px;
+}
+
+.store-item-desc {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.store-item-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  margin-top: 2px;
+}
+
+.purchase-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #3e3eed;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.purchase-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.purchase-btn--bought {
+  background: #eee;
+  color: #aaa;
+  cursor: default;
+}
+
+.store-disclaimer {
+  font-size: 11px;
+  color: #bbb;
+  text-align: center;
+  max-width: 320px;
+  line-height: 1.5;
+}

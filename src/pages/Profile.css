@@ -1,0 +1,345 @@
+/* ── Edit page ── */
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 40px;
+  gap: 20px;
+  min-height: 100%;
+}
+
+.profile-header {
+  text-align: center;
+}
+
+.profile-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.profile-header p {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ── Photo block ── */
+
+.photo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.photo-block-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  align-self: flex-start;
+}
+
+.photo-upload-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 14px;
+  border: 2px dashed #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.photo-upload-box:hover {
+  border-color: #e8254a;
+}
+
+.photo-upload-box--small {
+  aspect-ratio: 4/3;
+}
+
+.photo-placeholder {
+  font-size: 14px;
+  color: #bbb;
+  font-weight: 500;
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* ── Prompt ── */
+
+.prompt-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.prompt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prompt-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: #aaa;
+  font-style: italic;
+}
+
+.prompt-input {
+  width: 100%;
+  border: 1.5px solid #eee;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #333;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.prompt-input:focus {
+  border-color: #e8254a;
+}
+
+/* ── Buttons ── */
+
+.generate-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #e8254a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.generate-btn:hover:not(:disabled) { opacity: 0.88; }
+.generate-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.save-btn {
+  width: 100%;
+  max-width: 420px;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.save-btn:hover:not(:disabled) { opacity: 0.82; }
+.save-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.edit-btn {
+  padding: 11px 28px;
+  border-radius: 10px;
+  border: 1.5px solid #ddd;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.edit-btn:hover {
+  border-color: #111;
+  color: #111;
+}
+
+.error-msg {
+  font-size: 13px;
+  color: #e8254a;
+  text-align: center;
+  max-width: 420px;
+}
+
+/* ── Profile fields ── */
+
+.fields-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.field--short {
+  flex: 0 0 72px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+}
+
+.field input,
+.field textarea {
+  border: 1.5px solid #eee;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111;
+  outline: none;
+  resize: none;
+  transition: border-color 0.15s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #e8254a;
+}
+
+/* ── Spinner ── */
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Card view ──
+   No height/overflow here — let .content in App.css be the scroll container */
+
+.card-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 20px 40px;
+  min-height: 100%;
+}
+
+.card-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.dating-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  background: #fff;
+}
+
+.card-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+}
+
+.card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 18px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+}
+
+.card-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.card-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-name-plain {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.card-bio {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.55;
+}
+
+.card-extra-photo {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+
+.match-boost {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e8254a;
+}

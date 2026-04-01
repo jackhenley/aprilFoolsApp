@@ -1,0 +1,173 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 28px;
+  gap: 16px;
+  min-height: 100%;
+  position: relative;
+}
+
+.home-page--empty {
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.home-page--empty .empty-icon {
+  font-size: 48px;
+  margin-bottom: 4px;
+}
+
+.home-page--empty h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.home-page--empty p {
+  font-size: 14px;
+  color: #888;
+}
+
+/* ── Card ── */
+
+.home-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  background: #fff;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.home-card--exit {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.home-card-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+}
+
+.home-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 18px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+}
+
+.home-card-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.home-card-body {
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-card-bio {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.55;
+}
+
+.home-card-extra {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Like button ── */
+
+.like-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: #edd732;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 192, 110, 0.4);
+  transition: transform 0.15s, opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.like-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.like-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.like-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Progress dots ── */
+
+.card-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: background 0.2s;
+}
+
+.dot--active {
+  background: #e8254a;
+}
+
+/* ── Match toast ── */
+
+.match-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #e8254a;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  padding: 16px 32px;
+  border-radius: 16px;
+  z-index: 10;
+  box-shadow: 0 8px 32px rgba(232, 37, 74, 0.4);
+  animation: pop 0.2s ease-out;
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  to   { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+}
